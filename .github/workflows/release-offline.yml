@@ -1,0 +1,32 @@
+name: Publish offline atlas v0.4.6
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-offline-atlas-v0.4.6
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch release source
+        run: |
+          git clone --quiet "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Rebuild and verify the offline HTML
+        run: python3 offline/v0.4.6/build.py
+      - name: Publish the verified file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.4.6 PetitPlanetAtlas-v0.4.6-Preview.html \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "PetitPlanetAtlas v0.4.6 · 离线 HTML" \
+            --notes-file CHANGELOG.md --latest
