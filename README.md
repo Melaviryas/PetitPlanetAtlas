@@ -4,22 +4,25 @@
 
 收录 **139 种鱼类、96 种昆虫和 82 种赶海生物**。可按地区和出没条件查图鉴，也可以在本地记录收集进度。
 
-## 最新版本 v0.4.3
-
-- 左上角图鉴标题下方显示当前版本号。
-- 版本号旁的 **GitHub ↗** 可直接打开项目仓库。
-
-GitHub Releases 目前可下载 **v0.4.1**。该版本支持「仅禾夏」「仅塔法」地区筛选，默认展开筛选面板，并可在排序旁的「设置」将每行卡片数调整为 1 至 6 张。[查看 v0.4.1 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.4.1)
-
-## 实际预览
-
-<img src="https://github.com/user-attachments/assets/dba2b9e8-67d7-4b16-8c22-72b07567b9a8" width="720" alt="PetitPlanetAtlas v0.4.3 实际界面，展示左上角版本号、GitHub 链接和鱼类图鉴">
-
 ## 关联关系与免责声明
 
 本项目是《Petit Planet（星布谷地）》的独立玩家工具，与米哈游（miHoYo）无隶属、合作或赞助关系，也未获官方背书。游戏名称、图像和原始资料的相关权利归各自权利人所有。
 
 **AI 使用说明**。开发过程中使用 ChatGPT（Codex）协助整理和核对图鉴数据、编写界面与程序代码，并进行功能测试。生物图片来自下方标注的资料。
+
+## 最新版本 v0.4.6
+
+**离线 HTML 版**。地区筛选分成可独立折叠的「常规」和「星屿」两行，「可抓」列简写选项名称。「星屿特产（任意星屿）」可以查看全部星屿条目，「仅任意星屿」只匹配原图鉴未指定星屿的条目。
+
+[下载 v0.4.6 离线 HTML](https://github.com/Melaviryas/PetitPlanetAtlas/releases/download/v0.4.6/PetitPlanetAtlas-v0.4.6-Preview.html)
+
+## 版本更新日志
+
+[v0.4.2 至 v0.4.6 完整更新日志](CHANGELOG.md)按版本列出 **v0.4.1 之后**的改动。Windows x64 版仍可在 [v0.4.1 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.4.1)下载。
+
+## 实际预览
+
+<img src="https://github.com/user-attachments/assets/dba2b9e8-67d7-4b16-8c22-72b07567b9a8" width="720" alt="PetitPlanetAtlas v0.4.3 实际界面，展示左上角版本号、GitHub 链接和鱼类图鉴">
 
 ## 功能
 
@@ -52,9 +55,10 @@ GitHub Releases 目前可下载 **v0.4.1**。该版本支持「仅禾夏」「�
 ## 使用方法
 
 1. 在左侧选择鱼类、昆虫或赶海。可直接输入名称搜索，也可按 **Ctrl + F** 聚焦搜索框。
-2. 在筛选面板勾选所需条件。例如「冬季可抓」包含全年的条目，「白天可抓」包含全天的条目。「清除筛选」可恢复当前分类的完整列表。
+2. 在筛选面板勾选所需条件。例如在「可抓」列勾选「冬季」会包含全年和冬季跨季条目，勾选「白天」会包含全天条目。「清除筛选」可恢复当前分类的完整列表。
 3. 点击卡片查看详情。点击卡片右上角的勾选框记录收集状态，再点一次即可取消。
-4. Windows 版如需更新图鉴，可编辑 `data` 内对应的 Excel，保留已有条目的固定编号，保存后点击「重新加载数据」。
+4. 地区筛选的「常规」和「星屿」可以分别折叠。点击小标题旁的问号可查看匹配规则。
+5. Windows 版如需更新图鉴，可编辑 `data` 内对应的 Excel，保留已有条目的固定编号，保存后点击「重新加载数据」。
 
 Windows 版进度保存在 `%APPDATA%\StarAtlas\collection.json`。网页版进度保存在打开该 HTML 的浏览器中。两版独立保存进度。
 
