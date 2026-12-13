@@ -4,6 +4,8 @@
 
 收录 **139 种鱼类、96 种昆虫和 82 种赶海生物**。可按地区和出没条件查图鉴，也可以在本地记录收集进度。
 
+[直接打开在线图鉴](https://melaviryas.github.io/PetitPlanetAtlas/)
+
 ## 关联关系与免责声明
 
 本项目是《Petit Planet（星布谷地）》的独立玩家工具，与米哈游（miHoYo）无隶属、合作或赞助关系，也未获官方背书。游戏名称、图像和原始资料的相关权利归各自权利人所有。
@@ -43,7 +45,7 @@
 
 ## 安装与依赖
 
-从 [GitHub Releases](https://github.com/Melaviryas/PetitPlanetAtlas/releases) 按使用方式下载。
+[在线图鉴](https://melaviryas.github.io/PetitPlanetAtlas/)可直接打开。离线版和 Windows 版可在 [GitHub Releases](https://github.com/Melaviryas/PetitPlanetAtlas/releases) 下载。
 
 | 版本 | 打开方式 |
 | --- | --- |
@@ -60,7 +62,7 @@
 4. 地区筛选的「常规」和「星屿」可以分别折叠。点击小标题旁的问号可查看匹配规则。
 5. Windows 版如需更新图鉴，可编辑 `data` 内对应的 Excel，保留已有条目的固定编号，保存后点击「重新加载数据」。
 
-Windows 版进度保存在 `%APPDATA%\StarAtlas\collection.json`。网页版进度保存在打开该 HTML 的浏览器中。两版独立保存进度。
+Windows 版进度保存在 `%APPDATA%\StarAtlas\collection.json`。网页版进度保存在打开该 HTML 的浏览器中。在线版的进度保存在当前浏览器中。在线版、离线 HTML 和 Windows 版各自保存进度。
 
 ## 开源许可
 
