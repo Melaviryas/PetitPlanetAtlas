@@ -49,20 +49,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Create a draft first, then upload serially to avoid concurrent upload races.
+          # GitHub normalizes non-ASCII asset names; use safe filenames and Chinese display labels.
           if ! gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create v0.6.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'PetitPlanetAtlas v0.6.2 · 离线 HTML' --notes-file offline/v0.6.2/release-notes.md --draft
           fi
-          for file in dist-v0.6.2/*.html; do
-            name="$(basename "$file")"
+          # Recover the exact generated asset from the prior failed upload if it exists.
+          status="$(gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" --json isDraft,assets)"
+          if echo "$status" | jq -e '.isDraft and any(.assets[]; .name=="PetitPlanetAtlas-v0.6.2-.html")' >/dev/null; then
+            dest="$(mktemp -d)"
+            gh release download v0.6.2 --repo "$GITHUB_REPOSITORY" --pattern 'PetitPlanetAtlas-v0.6.2-.html' --dir "$dest"
+            matched=false
+            for spec in '原图:Original' '标准:Standard' '轻量:Lite'; do
+              cn="${spec%:*}"; en="${spec#*:}"
+              if cmp -s "$dest/PetitPlanetAtlas-v0.6.2-.html" "dist-v0.6.2/PetitPlanetAtlas-v0.6.2-$cn.html"; then
+                # Only rename the proven generated draft asset; never delete or touch other releases.
+                assetid="$(echo "$status" | jq -r '.assets[] | select(.name=="PetitPlanetAtlas-v0.6.2-.html") | .apiUrl' | sed 's@.*/@@')"
+                if ! [[ "$assetid" =~ ^[0-9]+$ ]]; then
+                  assetid="$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.tag_name=="v0.6.2" and .draft) | .assets[] | select(.name=="PetitPlanetAtlas-v0.6.2-.html") | .id')"
+                fi
+                [[ "$assetid" =~ ^[0-9]+$ ]]
+                gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$assetid" -f name="PetitPlanetAtlas-v0.6.2-$en.html" -f label="PetitPlanetAtlas-v0.6.2-$cn.html" >/dev/null
+                matched=true; break
+              fi
+            done
+            test "$matched" = true
+          fi
+          mkdir -p upload
+          for spec in '原图:Original' '标准:Standard' '轻量:Lite'; do
+            cn="${spec%:*}"; en="${spec#*:}"
+            name="PetitPlanetAtlas-v0.6.2-$en.html"
+            cp "dist-v0.6.2/PetitPlanetAtlas-v0.6.2-$cn.html" "upload/$name"
             if gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx "$name"; then
               dest="$(mktemp -d)"
               gh release download v0.6.2 --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir "$dest"
-              cmp "$file" "$dest/$name"
+              cmp "upload/$name" "$dest/$name"
             else
               uploaded=false
               for attempt in 1 2 3; do
-                if gh release upload v0.6.2 "$file" --repo "$GITHUB_REPOSITORY"; then uploaded=true; break; fi
+                if gh release upload v0.6.2 "upload/$name#PetitPlanetAtlas-v0.6.2-$cn.html" --repo "$GITHUB_REPOSITORY"; then uploaded=true; break; fi
                 sleep 3
               done
               test "$uploaded" = true
