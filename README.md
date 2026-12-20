@@ -4,7 +4,7 @@
 
 收录 **139 种鱼类、96 种昆虫和 82 种赶海生物**。可按地区和出没条件查图鉴，也可以在本地记录收集进度。
 
-[直接打开在线图鉴](https://melaviryas.github.io/PetitPlanetAtlas/)
+**现以离线 HTML 为主，不再维护在线图鉴。**
 
 ## 关联关系与免责声明
 
@@ -12,15 +12,15 @@
 
 **AI 使用说明**。开发过程中使用 ChatGPT（Codex）协助整理和核对图鉴数据、编写界面与程序代码，并进行功能测试。生物图片来自下方标注的资料。
 
-## 最新版本 v0.4.6
+## v0.6.0 · 离线 HTML
 
-**离线 HTML 版**。地区筛选分成可独立折叠的「常规」和「星屿」两行，「可抓」列简写选项名称。「星屿特产（任意星屿）」可以查看全部星屿条目，「仅任意星屿」只匹配原图鉴未指定星屿的条目。
+保留原有的 317 张鱼类、昆虫、赶海图鉴卡片。支持导入小黑盒的 `storage.json`、导入与导出 MaaPetit 共用的生物编号 JSON，以及清除本版收集进度。
 
-[下载 v0.4.6 离线 HTML](https://github.com/Melaviryas/PetitPlanetAtlas/releases/download/v0.4.6/PetitPlanetAtlas-v0.4.6-Preview.html)
+当前仓库包含可构建的 v0.6.0 源码。已发布的旧版文件仍可从 [Releases](https://github.com/Melaviryas/PetitPlanetAtlas/releases) 下载。
 
 ## 版本更新日志
 
-[v0.4.2 至 v0.4.6 完整更新日志](CHANGELOG.md)按版本列出 **v0.4.1 之后**的改动。Windows x64 版仍可在 [v0.4.1 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.4.1)下载。
+[完整更新日志](CHANGELOG.md)按版本列出 **v0.4.1 之后**的改动。Windows x64 版仍可在 [v0.4.1 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.4.1)下载。
 
 ## 实际预览
 
@@ -45,7 +45,7 @@
 
 ## 安装与依赖
 
-[在线图鉴](https://melaviryas.github.io/PetitPlanetAtlas/)可直接打开。离线版和 Windows 版可在 [GitHub Releases](https://github.com/Melaviryas/PetitPlanetAtlas/releases) 下载。
+离线版和 Windows 版的历史下载可在 [GitHub Releases](https://github.com/Melaviryas/PetitPlanetAtlas/releases) 下载。
 
 | 版本 | 打开方式 |
 | --- | --- |
@@ -62,7 +62,14 @@
 4. 地区筛选的「常规」和「星屿」可以分别折叠。点击小标题旁的问号可查看匹配规则。
 5. Windows 版如需更新图鉴，可编辑 `data` 内对应的 Excel，保留已有条目的固定编号，保存后点击「重新加载数据」。
 
-Windows 版进度保存在 `%APPDATA%\StarAtlas\collection.json`。网页版进度保存在打开该 HTML 的浏览器中。在线版的进度保存在当前浏览器中。在线版、离线 HTML 和 Windows 版各自保存进度。
+### v0.6.0 收集进度
+
+- 「导入进度」可选小黑盒星布工具箱的 `storage.json`，也可直接选 `MaaPetit-creature-owned-*.json`。默认只补充已收集条目。
+- 在导入预览点「导出共用进度 JSON」，只导出生物 ID，不包含账户资料。原版 MaaPetit 需要配套离线导入器，不能直接覆盖软件目录里的文件。
+- 初次用同一个浏览器配置打开新版时，如能访问旧版标记，会复制到 v0.6.0 的本地记录；新旧版之后各自保存。跨浏览器、使用无痕窗口或从在线版切到本地时，请通过文件重新导入。
+- 「清除收集进度」需要再确认，只影响本版在当前浏览器的收集标记。不影响图鉴内容、筛选布局、旧版或 MaaPetit。
+
+本地离线版构建：在仓库根目录运行 `python offline/v0.6.0/build.py`。脚本使用已发布的 v0.4.6 作为公共图鉴与图片来源，不读取本地收藏记录。Windows 程序版仍独立保存到 `%APPDATA%\StarAtlas\collection.json`。
 
 ## 开源许可
 
