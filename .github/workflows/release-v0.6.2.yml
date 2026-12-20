@@ -1,0 +1,54 @@
+name: Publish v0.6.2 offline variants
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.6.2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: offline-atlas-v062
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release status
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          if gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install local builder dependency
+        if: steps.release.outputs.exists == 'false'
+        run: python -m pip install -r offline/v0.6.2/requirements.txt
+      - name: Materialize exact public release inputs once
+        if: steps.release.outputs.exists == 'false'
+        run: python offline/v0.6.2/bootstrap_release_assets.py --output "$RUNNER_TEMP/atlas-assets"
+      - name: Build three verified standalone files
+        if: steps.release.outputs.exists == 'false'
+        run: |
+          python offline/v0.6.2/build.py --assets "$RUNNER_TEMP/atlas-assets" --output dist-v0.6.2
+          test "$(find dist-v0.6.2 -name '*.html' -type f | wc -l)" = 3
+          (cd dist-v0.6.2 && sha256sum -c ../offline/v0.6.2/expected.sha256)
+      - name: Publish v0.6.2
+        if: steps.release.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.6.2 dist-v0.6.2/*.html --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'PetitPlanetAtlas v0.6.2 · 离线 HTML' --notes-file offline/v0.6.2/release-notes.md --latest
+      - name: Check three release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name)\t\(.size)"'
+          test "$(gh release view v0.6.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')" = 3

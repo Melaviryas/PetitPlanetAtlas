@@ -1,0 +1,3 @@
+PetitPlanetAtlas
+版本：v0.6.2
+https://github.com/Melaviryas/PetitPlanetAtlas
