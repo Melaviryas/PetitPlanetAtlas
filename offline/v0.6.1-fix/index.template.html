@@ -1,0 +1,855 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Petit Planet (星布谷地) 图鉴</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2010Q10%207%2019%2014V36Q10%2030%202%2032Z%20M38%2010Q30%207%2021%2014V36Q30%2030%2038%2032Z%22%20fill%3D%22%23be2158%22%2F%3E%3Cpath%20d%3D%22M6%2016Q10%2015%2015%2019M6%2022Q10%2021%2015%2025%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%200Q24%208%2032%209Q24%2010%2023%2018Q21%2010%2014%209Q21%208%2023%200Z%22%20fill%3D%22%23ef9a44%22%20stroke%3D%22%23fff7fa%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M30%2016Q31%2021%2036%2022Q31%2023%2030%2028Q29%2023%2024%2022Q29%2021%2030%2016Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"><style>
+:root{--red:#be2158;--deep:#a41a48;--line:#e1e2ea;--muted:#687186;--ink:#212b3d;--rose:#fceaf1;--soft:#fff6f9;--rad:12px;--pad:clamp(16px,2.6vw,42px)}
+*{box-sizing:border-box}body{margin:0;background:#fafbfe;color:var(--ink);font:14px/1.45 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;display:flex;height:100vh;min-width:790px;overflow:hidden}
+button,input,select{color:inherit;font:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s}button:hover{color:var(--red)}:focus-visible{outline:2px solid #cb4274;outline-offset:2px}svg{width:18px;height:18px;flex-shrink:0}h1,h2,p{margin:0}small{font-size:12px}[hidden]{display:none!important}
+aside{width:clamp(192px,19vw,255px);background:linear-gradient(180deg,#fff5f7,#fff 52%,#fff6f8);border-right:1px solid #eadfe5;position:relative;flex:none;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:1px;font-weight:700;padding:27px 0 26px 10%;white-space:nowrap}
+.brand svg{width:37px;height:37px;color:var(--red)}
+nav{padding:0 7%;margin:8px 0 0;display:grid;gap:7px}
+nav button{padding:0 14px;gap:12px;height:51px;border-radius:11px;font-size:16px;font-weight:600;color:#525c70}
+nav button svg{width:24px;height:24px}nav small{font-size:13px;letter-spacing:.25px;font-weight:500;margin-left:auto;opacity:.84;font-variant-numeric:tabular-nums}
+nav button:hover,.foot button:hover{background:#fcebf1}
+nav button.current{background:var(--red);color:white;box-shadow:0 4px 12px #b4195020}
+.summary{margin:26px 10% 10px;padding-top:23px;border-top:1px solid #ecdfe5}
+.summary .row{font-weight:600;font-size:14px}.summary .row strong{color:var(--red);margin-left:auto;font-size:16px}
+.track{height:7px;background:#ede7ee;margin:12px 0 9px;border-radius:9px;overflow:hidden}.track div{height:100%;background:var(--red);transition:width .23s}
+#overall{font-size:13px;color:var(--muted)}#overall b{color:var(--ink);font-weight:600}
+.scenery{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;flex-shrink:1;overflow:hidden}.scenery svg{display:block;width:100%;height:auto;min-height:0}
+.foot{padding:10px 7% 16px;border-top:1px solid #eddee6;background:#fffafd}
+.foot button{justify-content:flex-start;padding-left:12px;width:100%;height:39px;font-size:14px;color:#566077;border-radius:8px;gap:10px}
+main{min-width:0;flex:1;display:flex;flex-direction:column;position:relative}
+header{padding:25px var(--pad) 0;background:#fff;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}
+h1{font-size:25px;letter-spacing:.7px}#count{color:var(--muted);font-size:14px;align-self:center;padding-top:5px}
+.search{margin-left:auto;position:relative;width:clamp(152px,21vw,300px)}.search svg{position:absolute;left:13px;top:11px;color:#8993a8}input{height:40px;padding:0 14px 0 40px;width:100%;background:#f7f8fb;border:1px solid #e5e7ef;border-radius:10px}
+input:focus{background:white;outline:1px solid var(--red)}
+input::placeholder{color:#81899a}
+#filter,.outline{height:40px;border-radius:10px;border:1px solid #dcdfea;padding:0 14px;font-weight:500;background:#fff}
+#filter.active,#filter:hover,.outline:hover{border-color:#dfa0b7;background:#fff3f7;color:var(--red)}
+.bar{margin-top:17px;gap:24px;height:46px}
+#states{align-self:stretch;display:flex;gap:23px}
+#states button{font-size:15px;color:var(--muted);position:relative;gap:7px}
+#states button.active{font-weight:650;color:var(--red)}
+#states button.active:after{content:"";position:absolute;bottom:-1px;height:3px;left:1px;right:1px;background:currentColor;border-radius:4px}
+#states small{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.sort{margin-left:auto;position:relative;display:flex;align-items:center;color:#49536a;gap:6px}
+.sort select{border:0;padding:0 20px 0 0;height:32px;appearance:none;background:transparent}
+.sort svg:last-child{position:absolute;right:0;pointer-events:none;width:15px}
+#clear{font-size:14px;color:#646d82;gap:5px}#clear:hover{color:var(--red)}
+#chips{display:flex;gap:6px;flex-wrap:wrap;padding:11px 0}#chips:empty{display:none}#chips button{color:var(--deep);background:var(--rose);font-size:13px;padding:4px 9px;border-radius:7px}
+#scroll{flex:1;overflow-y:auto;scrollbar-color:#c8ccd8 transparent;scrollbar-width:thin}
+#grid{padding:23px var(--pad) 35px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1470px;margin:auto}
+.card{position:relative;min-width:0;border-radius:16px;overflow:hidden;background:linear-gradient(152deg,#e9eff7,#dce3ee 78%);border:1px solid #d4deeb;transition:background .23s,box-shadow .2s,border-color .2s}
+.card:hover{border-color:#aabbd2;box-shadow:0 4px 14px #23385613}
+.card.done{background:linear-gradient(152deg,#fff,#f0f5fc 78%);border-color:#e3b8ca}
+.detail{width:100%;display:block;padding:0 13px 14px}
+.detail:hover{color:inherit}.detail:focus-visible{outline-offset:-3px;border-radius:16px}
+.rarity{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12px;padding:3px 9px 3px 7px;border-radius:7px;background:#f4f6fa;color:#566276;line-height:18px}
+.rarity svg{width:14px;height:14px}
+.rarity.gold{background:#ffedbd;color:#8c5300}.gold svg{color:#ce860f}
+.rarity.purple{background:#f1e4ff;color:#7740a4}.purple svg{color:#9756cc}
+.card .rarity{position:absolute;left:13px;top:13px;z-index:1}
+.mark{position:absolute;z-index:2;top:9px;right:9px;font-size:12px;gap:5px;font-weight:500;color:#53617a;min-height:32px;padding:0 5px;border-radius:9px}
+.mark:hover{background:#ffffffa6}
+.box{border:1.5px solid #92a0b7;color:transparent;width:17px;height:17px;display:grid;place-items:center;border-radius:5px;background:#ffffff94}
+.box svg{width:14px;height:14px;stroke-width:3}
+.done .mark{color:var(--red)}.done .box{background:var(--red);border-color:var(--red);color:#fff}
+.art{display:grid;place-items:center;position:relative;height:clamp(135px,13vw,195px);margin-top:21px;isolation:isolate}
+.art:before,.art:after{content:"";position:absolute;z-index:-1;width:68%;height:14%;bottom:11%;border:1.5px solid #ffffff8a;border-radius:50%}
+.art:after{width:47%;height:9%;bottom:13%;background:#ffffff55;border:0}
+.art img{width:100%;height:100%;position:absolute;object-fit:contain;filter:drop-shadow(0 6px 5px #23384b22);transition:transform .24s}
+.card:hover img{transform:translateY(-3px) scale(1.04)}
+.name{font-weight:700;font-size:18px;letter-spacing:.5px;display:block;margin-bottom:6px}
+.place{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#4d5d75}
+.place i{background:#8090a6;border-radius:50%;width:3px;height:3px;margin:0 2px}.place svg,.info svg{width:15px;height:15px;color:#637692}
+.info{display:flex;align-items:center;justify-content:space-evenly;gap:4px;border-top:1px solid #8496b735;margin-top:13px;padding-top:12px;font-size:13px;color:#42506a;white-space:nowrap}
+.info span{display:flex;align-items:center;gap:5px}
+#empty{text-align:center;color:var(--muted);padding:32px}#empty svg{height:44px;width:44px;margin-bottom:15px}#empty button{color:var(--red);margin-top:15px}
+dialog{width:425px;max-width:90vw;border:none;border-radius:19px;box-shadow:0 15px 70px #12254430;padding:0;color:var(--ink)}
+dialog::backdrop{background:#16223866;backdrop-filter:blur(3px)}
+#close{position:absolute;right:15px;top:15px;z-index:3;width:30px;height:30px;background:#ffffffbd;border-radius:50%}
+#panel{text-align:center}#panel .art{height:185px;margin:0;background:linear-gradient(145deg,#eef5ff,#dce6f4);padding:10px}
+#panel h2{display:flex;justify-content:center;gap:9px;align-items:center;font-size:22px;padding:19px 0 6px}
+#panel p{color:var(--muted);font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;text-align:left;margin:20px 28px 0;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}.primary{background:var(--red);color:white;padding:12px;border-radius:10px;margin:22px 28px;width:calc(100% - 56px);font-weight:600}.primary:hover{background:var(--deep);color:#fff}
+.help{padding:10px 26px 26px;text-align:left}.help p{margin:10px 0;line-height:1.9}.help b{color:var(--ink)}
+.about{padding:18px clamp(16px,4vw,28px) 25px;text-align:left}
+#panel .about h2{justify-content:flex-start;padding:2px 28px 2px 0;line-height:1.3}
+.about section{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+.about h3{font-size:14px;margin:0 0 6px}
+#panel .about p{line-height:1.6}
+.about ul{list-style:none;padding:0;margin:5px 0 0;display:flex;gap:5px 14px;flex-wrap:wrap}
+.about a{color:var(--deep);text-underline-offset:3px;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:25px;left:55%;transform:translateX(-50%);padding:11px 20px;max-width:65%;border-radius:10px;background:#202c42;color:white;z-index:9;box-shadow:0 5px 15px #30354729}
+#toast button{color:#ffc6da;font-weight:600;margin-left:15px}
+@media(max-width:1060px){:root{--pad:18px}#grid{gap:12px}.detail{padding:0 7px 12px}.info{font-size:12px}.info span{gap:3px}.art{height:128px;margin-top:28px}.bar{gap:16px}#states{gap:15px}.brand{font-size:17px;padding-left:7%}nav button{padding:0 10px;gap:9px}aside{width:181px}.brand svg{width:32px}}
+@media(max-width:915px){.info svg{display:none}.name{font-size:16px}.art{height:113px}.bar,#states{gap:12px}#states button{font-size:14px}#states small{display:none}#filters{grid-template-columns:repeat(3,minmax(0,1fr))}#count{font-size:12px}h1{font-size:22px}.place{font-size:12px}.place svg{display:none}nav small{font-size:12px}.card .rarity{left:9px}}
+@media(max-height:760px){header{padding-top:16px}.bar{margin-top:7px;height:41px}#grid{padding-top:15px;row-gap:14px}.art{height:123px;margin-top:24px}.info{padding-top:9px;margin-top:9px}.name{margin-bottom:4px}.summary{margin-top:16px;padding-top:16px}.brand{padding-top:17px;padding-bottom:17px}}
+@media(max-height:550px){.scenery{display:none}.foot{margin-top:auto}header{max-height:49vh;overflow:auto}}
+@media(max-width:789px){body{min-width:0}aside{width:66px}.brand span,nav button span,nav small,.foot span,.summary,.scenery{display:none}.brand{justify-content:center;padding-left:0}nav button,.foot button{justify-content:center;padding:0}.foot{margin-top:auto}.bar,#states{gap:10px}#clear{font-size:0;gap:0}.search{width:140px}}
+@media(max-width:640px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#count,.mark .stat,.sort svg:first-child{display:none}#filter{font-size:0;gap:0;padding:0 10px}.search{flex:1;min-width:0}h1{font-size:17px}.info{font-size:11px}.sort select{font-size:12px}#states button{font-size:12px}#filters{grid-template-columns:1fr 1fr}:root{--pad:10px}.bar,#states{gap:7px}.place{flex-wrap:wrap}.card .rarity{font-size:11px}#grid{gap:8px}.art{height:93px}.detail{padding:0 3px 10px}.info{white-space:normal}.info span{display:block}.brand svg{width:26px}aside{width:49px}nav button{padding:0}#scroll{scrollbar-width:none}}
+.brand span{line-height:1.15;letter-spacing:.1px}
+.brand small{display:block;margin-top:5px;color:#785c6b;font-size:13px;font-weight:500;letter-spacing:1px}
+#filters{display:block;border-top:1px solid #edeef4;padding:13px 0}
+.filterTabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.filterTabs button{font-weight:500;border-radius:8px;min-height:33px;padding:5px clamp(7px,1vw,16px);color:#525c70;gap:6px}
+.filterTabs button:hover{background:#fff5f8}
+.filterTabs button[aria-pressed=true]{background:#fceaf1;color:var(--deep);font-weight:650}
+.filterTabs small{font-weight:600;font-size:11px;min-width:18px;line-height:18px;background:var(--red);color:#fff;border-radius:9px;padding:0 4px}
+.filterTabs small:empty{display:none}
+.optRow{display:flex;align-items:flex-start;gap:10px;margin-top:9px}
+#options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-height:144px;overflow:auto;padding:2px;flex:1}
+#options label{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#475369;font-size:14px;cursor:pointer;user-select:none}
+#options input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0;padding:0}
+#options .mini{border-radius:4px;border:1px solid #aeb8ca;width:15px;height:15px;color:transparent;display:grid;place-items:center}
+.mini svg{width:13px;height:13px;stroke-width:3}
+#options label:focus-within{border-color:#da89a8}
+#options label:hover{border-color:#df8bab}
+#options label:has(:checked){color:var(--deep);border-color:#e59cb6;background:var(--soft)}
+#options input:checked+.mini{background:var(--red);color:white;border-color:var(--red)}
+#options input:focus-visible+.mini{outline:2px solid var(--red);outline-offset:2px}
+#resetGroup{color:var(--red);font-size:13px;line-height:36px;flex:none}
+#resetGroup:disabled{color:#9398a6;cursor:default}
+#chips{max-height:90px;overflow-y:auto}
+#chips button{gap:4px}
+#chips button:hover{background:#fbd6e4}
+#chips svg{width:15px;height:15px}
+#filters:not([hidden])+#chips{padding-top:0}
+header{max-height:62vh;overflow-y:auto;flex:none}
+@media(max-width:1060px){.brand{gap:7px}.filterTabs button{font-size:13px;padding:4px 7px}.filterTabs{gap:3px}}
+@media(max-width:640px){.filterTabs button,#options label{font-size:12px;padding:4px 6px}.filterTabs button{min-height:28px}#options{gap:5px;max-height:122px}.optRow{gap:4px}#resetGroup{font-size:12px}#chips{max-height:68px}}
+
+.bar{height:auto;min-height:46px;gap:10px;flex-wrap:wrap}
+#states button{min-height:42px}
+#filter,#clear,#settings{height:32px;padding:0 8px;border-radius:7px;white-space:nowrap}
+#filter{border:1px solid var(--line);font-size:14px}
+.sort{margin-left:0}
+.viewTools{display:flex;align-items:center;gap:7px;margin-left:auto}
+#settings{border:1px solid var(--line);color:#49536a}
+#settings:hover{background:var(--soft);color:var(--deep)}
+#scroll{container-type:inline-size}
+#grid{--columns:3;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+#grid.dense{gap:12px}
+#grid.dense .art{height:145px;margin-top:27px}
+#grid.dense .detail{padding-inline:6px}
+#grid.dense .mark .stat{display:none}
+#grid.dense .name,#grid.dense .place{overflow-wrap:anywhere}
+#grid.dense .name{font-size:16px}
+#grid.dense .place{flex-wrap:wrap}
+#grid.dense .place svg,#grid.dense .info svg{display:none}
+#grid.dense .info{font-size:12px;flex-wrap:wrap;white-space:normal}
+@container (max-width:945px){#grid{grid-template-columns:repeat(min(var(--columns),5),minmax(0,1fr))}}
+@container (max-width:780px){#grid{grid-template-columns:repeat(min(var(--columns),4),minmax(0,1fr))}}
+@container (max-width:620px){#grid{grid-template-columns:repeat(min(var(--columns),3),minmax(0,1fr))}}
+@container (max-width:470px){#grid{grid-template-columns:repeat(min(var(--columns),2),minmax(0,1fr))}#grid.dense .art{height:102px}}
+@container (max-width:260px){#grid{grid-template-columns:minmax(0,1fr)}}
+.layoutSettings{padding:16px 25px 24px;text-align:left}
+#panel .layoutSettings h2{justify-content:flex-start;padding:0 32px 14px 0}
+.layoutSettings fieldset{border:0;margin:0 0 10px;padding:0;min-width:0}
+.layoutSettings legend{font-weight:600;margin-bottom:11px}
+.columnOptions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.columnOptions label{position:relative;display:grid;place-items:center;height:34px;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.columnOptions input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.columnOptions label:has(:checked){background:var(--soft);border-color:#d788a4;color:var(--deep);font-weight:650}
+.columnOptions label:focus-within{outline:2px solid #d788a4}
+@media(max-width:640px){.bar{gap:4px 8px}.viewTools{gap:4px}#clear,#settings{font-size:0;gap:0}#filter{font-size:12px;gap:4px}#filter svg,#clear svg,#settings svg{width:16px}}
+.brandText{min-width:0}
+.brandMeta{display:flex;align-items:center;gap:8px;margin-top:5px}
+.brandVersion{color:#625465;font-size:12px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.brandRepository{display:inline-flex;align-items:center;gap:4px;border-radius:4px;padding:1px 2px;color:var(--deep);font-size:12px;font-weight:600;text-decoration:none}
+.brandRepository:hover{text-decoration:underline;text-underline-offset:3px}
+.brandRepository span{font-size:13px}
+@media(max-width:789px){.brand{flex-direction:column;gap:2px}.brandMeta{flex-direction:column;gap:0;margin-top:2px}.brandVersion,.brandRepository{font-size:11px}}
+#options.grouped{
+ display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.55fr));
+ align-items:start;gap:14px 24px;max-height:none;overflow:visible;
+}
+.filterGroup{min-width:0}
+.filterGroup h3{font-size:12px;font-weight:650;color:#566077;margin:0 0 6px}
+.groupChoices{display:flex;flex-wrap:wrap;gap:7px}
+ .filterGroup h3{display:flex;align-items:center;gap:4px}
+.groupHelp{border-radius:50%;width:20px;height:20px;flex:none;color:#68758b}
+.groupHelp:hover,.regionToggle:hover{background:var(--soft);color:var(--deep)}
+.groupHelp svg,.regionToggle svg{width:15px;height:15px}
+#options.grouped.regionOptions{grid-template-columns:minmax(0,1fr);gap:10px}
+.regionSection{min-width:0}
+.regionSection+.regionSection{border-top:1px solid var(--line);padding-top:8px}
+.regionSection>h3{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.regionToggle{justify-content:flex-start;gap:6px;padding:3px 5px 3px 1px;border-radius:6px;font-weight:650}
+.regionToggle svg{color:#64718a}
+.regionToggle[aria-expanded=false] svg{transform:rotate(-90deg)}
+.regionToggle small{color:var(--deep);font-weight:500;background:var(--soft);padding:1px 6px;border-radius:6px}
+.regionToggle small:empty{display:none}
+.regionColumns{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.55fr));gap:9px 24px}
+#options input:indeterminate+.mini{background:var(--red);border-color:var(--red)}
+#options input:indeterminate+.mini::after{content:"";width:8px;height:2px;border-radius:3px;background:#fff;grid-area:1/1}
+#options .mini svg{grid-area:1/1}
+.filterGuide{padding:16px 25px 22px;text-align:left}
+#panel .filterGuide h2{justify-content:flex-start;padding:2px 26px 8px 0;text-align:left}
+#panel .filterGuide p{line-height:1.75;margin:8px 0}
+@media(max-width:800px){
+ #options.grouped{grid-template-columns:minmax(0,1fr);gap:9px}
+ .regionColumns{grid-template-columns:minmax(0,1fr)}
+ .filterGroup+.filterGroup{padding-top:7px;border-top:1px solid var(--line)}
+}
+#snapshot-import{font-weight:700}
+.snapshot-preview p{line-height:1.55}
+.snapshot-counts{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+.snapshot-counts th,.snapshot-counts td{padding:7px 6px;text-align:left;border-bottom:1px solid #ead9df}
+.snapshot-options{display:grid;gap:10px;margin:16px 0;border:1px solid #ead9df;border-radius:10px;padding:10px 12px}
+.snapshot-options label{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.snapshot-options input{margin-top:3px;accent-color:#995974}
+.snapshot-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.snapshot-actions button{min-height:36px}
+#reload[hidden],#clear-collection[hidden]{display:none!important}
+.snapshot-preview .atlas-options label{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:28px;text-align:left}
+.snapshot-preview .atlas-options input[type=radio]{appearance:auto;width:16px;height:16px;min-width:16px;min-height:16px;flex:0 0 16px;padding:0;margin:0;accent-color:#a92a61}
+.atlas-options p{margin:0}
+.atlas-apply-row{margin-top:16px}
+.atlas-apply-row #snapshot-apply{width:100%;margin:0}
+.atlas-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #ead9df}
+.atlas-dialog-footer .atlas-export{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.atlas-dialog-footer button,.atlas-dialog-footer select{min-height:36px;padding:6px 10px;border:1px solid #b7869b;border-radius:8px;background:#fff;color:#53384b;cursor:pointer}
+.atlas-dialog-footer button:disabled{opacity:.55;cursor:not-allowed}
+.atlas-dialog-footer #snapshot-cancel{margin-left:auto}
+.atlas-clear-footer{justify-content:flex-end}
+#atlas-export-current[hidden]{display:none!important}
+.atlas-export-summary{display:grid;gap:13px;margin:15px 0}
+.atlas-export-meter{padding:0 0 8px;border-bottom:1px solid #ead9df}
+.atlas-export-meter:last-child{border-bottom:0}
+.atlas-export-meter-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:700}
+.atlas-export-meter-head strong{color:#bc1c58}
+.atlas-export-meter progress{appearance:none;display:block;width:100%;height:9px;margin:7px 0;border:0;border-radius:20px;overflow:hidden;background:#eee6ed;accent-color:#bc1c58}
+.atlas-export-meter progress::-webkit-progress-bar{background:#eee6ed;border-radius:20px}
+.atlas-export-meter progress::-webkit-progress-value{background:#bc1c58;border-radius:20px}
+.atlas-export-meter progress::-moz-progress-bar{background:#bc1c58}
+.atlas-export-ratio{font-size:.9rem;color:var(--muted)}
+.atlas-export-setup .atlas-dialog-footer{justify-content:flex-end}
+.atlas-export-setup .atlas-dialog-footer label{margin-right:auto;display:inline-flex;align-items:center;gap:7px}
+.atlas-export-setup #atlas-export-feedback{overflow-wrap:anywhere}
+.atlas-clear-footer #confirm-clear-collection{color:#fff;background:#a9203f;border-color:#a9203f}
+</style>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none"><path d="M2 10Q10 7 19 14V36Q10 30 2 32Z M38 10Q30 7 21 14V36Q30 30 38 32Z" fill="currentColor"/><path d="M6 16Q10 15 15 19M6 22Q10 21 15 25" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M23 0Q24 8 32 9Q24 10 23 18Q21 10 14 9Q21 8 23 0Z" fill="#ef9a44" stroke="#fff7fa" stroke-width="2"/><path d="M30 16Q31 21 36 22Q31 23 30 28Q29 23 24 22Q29 21 30 16Z" fill="white"/></svg><div class="brandText">
+ <span>Petit Planet<small>星布谷地图鉴</small></span>
+ <div class="brandMeta">
+  <div class="brandVersion">v0.6.1-fix</div>
+  <a class="brandRepository" href="https://github.com/Melaviryas/PetitPlanetAtlas" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库">GitHub <span aria-hidden="true">↗</span></a>
+ </div>
+</div></div>
+<nav aria-label="图鉴类型"></nav>
+<div class="summary"><div class="row">总收集进度<strong id="percent">0%</strong></div><div class="track"><div id="fill"></div></div><div id="overall"></div></div>
+<div class="scenery" aria-hidden="true">
+<svg viewBox="0 0 250 225" preserveAspectRatio="xMidYMax meet">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe9ec" stop-opacity="0"/><stop offset="1" stop-color="#ffdbdf"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#fce7e9"/><stop offset="1" stop-color="#e9cedf"/></linearGradient>
+<g id="tree"><path d="M0 0l-7 19h3l-6 13h5l-8 14h11v7h4v-7h11L5 32h5L4 19h3Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H250V225H0Z"/>
+<circle cx="157" cy="101" r="34" fill="#ffc7a5"/>
+<g fill="white"><path d="M-5 93q13-14 30-9q22-29 43-2q17-3 29 11Z"/><path d="M171 83q9-6 18-5q14-19 30-2q12-5 21 7Z"/></g>
+<path d="M0 89Q35 94 81 130Q100 151 142 125T250 86V162H0" fill="#f0c3cf"/>
+<path d="M0 105Q55 100 120 151Q151 140 190 126T250 121V164H0" fill="#daa9c1"/>
+<path fill="url(#lake)" d="M0 154H250V225H0Z"/>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M130 160h39m-47 6h54m-19 6h24m-122 6h28m-42 8h19m55 10h30m-3 9h29"/></g>
+<g fill="#b881a7"><use href="#tree" transform="translate(14 79) scale(1.6)"/><use href="#tree" transform="translate(40 113)"/><use href="#tree" transform="translate(56 126) scale(.74)"/><use href="#tree" transform="translate(221 123) scale(.76)"/><use href="#tree" transform="translate(242 94) scale(1.3)"/><path d="M0 140Q57 148 93 167H0M250 140Q212 149 182 160H250"/></g>
+<path fill="#a36c94" d="M0 173Q62 173 119 225H0ZM250 177Q206 190 166 225H250Z"/>
+<g fill="#875c85"><use href="#tree" transform="translate(236 119) scale(2)"/><use href="#tree" transform="translate(210 167) scale(1.1)"/><use href="#tree" transform="translate(39 151) scale(1.38)"/><use href="#tree" transform="translate(9 122) scale(2)"/><use href="#tree" transform="translate(65 182) scale(.83)"/></g>
+<path d="M100 52q8 0 10 6q2-9 11-10M75 61q6 1 8 5q1-6 7-7M127 34q4-1 6 3q1-5 6-6" stroke="#ad7992" fill="none" stroke-width="2" stroke-linecap="round"/>
+<path d="M99 180h34l-7 6h-21Z" fill="#985677"/><path d="M115 178v-30l-15 30Z" fill="#fff"/><path d="M118 178v-23l12 23Z" fill="#d86486"/>
+</svg>
+</div>
+<div class="foot">
+  <button id="snapshot-import" type="button" title="从本地快照更新收集状态"></button>
+  <button id="clear-collection" type="button" hidden title="清除本版收集进度"><span>清除收集进度</span></button>
+  <button id="atlas-export-current" type="button" hidden title="导出当前图鉴进度"></button>
+  <input id="snapshot-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+  <button id="reload" title="重新加载数据"></button>
+  <button id="help" title="使用说明"></button>
+  <button id="about" aria-label="关于" title="关于"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg><span>关于</span></button>
+</div>
+</aside>
+<main>
+<header>
+<div class="row"><h1>鱼类图鉴</h1><span id="count" aria-live="polite"></span><label class="search"><input type="search" id="search" aria-label="搜索名称" placeholder="搜索名称"></label></div>
+<div class="row bar">
+ <div id="states"></div>
+ <button id="filter" aria-expanded="true"></button><button id="clear" title="清除筛选" aria-label="清除筛选"></button>
+ <div class="viewTools"><label class="sort"><select aria-label="排序方式" id="order"><option value="rank">稀有度优先</option><option value="book">图鉴顺序</option><option value="time">白天优先</option></select></label><button id="settings" aria-label="设置" title="设置"></button></div>
+</div>
+<div id="filters"></div><div id="chips"></div>
+</header>
+<section id="scroll"><div id="grid"></div><div id="empty" hidden></div></section>
+</main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="关闭"></button><div id="panel"></div></dialog><div id="toast" role="status" hidden></div>
+<template id="about-content">
+ <div class="about">
+  <h2 id="heading">关于星布谷地图鉴</h2>
+  <p>Petit Planet (星布谷地) 图鉴 v0.6.1-fix</p>
+  <section>
+   <h3>数据与图片来源</h3>
+   <p>图鉴分类和原始顺序参考 TapTap 社区图鉴。</p>
+   <ul>
+    <li><a href="https://www.taptap.cn/moment/879761163066279530" target="_blank" rel="noopener noreferrer">鱼类</a></li>
+    <li><a href="https://www.taptap.cn/moment/881139114391374620?group_id=1027731" target="_blank" rel="noopener noreferrer">昆虫</a></li>
+    <li><a href="https://www.taptap.cn/moment/880101016555487294" target="_blank" rel="noopener noreferrer">赶海</a></li>
+   </ul>
+   <p>出没条件校对、条目编号和生物图片参考 <a href="https://xbgd.pid.im/creatures/" target="_blank" rel="noopener noreferrer">星布谷星笺动物图鉴</a>。</p>
+  </section>
+  <section>
+   <h3>AI 使用说明</h3>
+   <p>ChatGPT（Codex）协助整理和核对图鉴数据、编写界面与程序代码，并进行功能测试。卡片内的生物图片来自上方标注的资料。</p>
+  </section>
+  <section>
+   <h3>GitHub</h3>
+   <p><a href="https://github.com/Melaviryas/PetitPlanetAtlas" target="_blank" rel="noopener noreferrer">Melaviryas/PetitPlanetAtlas</a></p>
+  </section>
+  <section>
+   <p>本图鉴是非官方玩家工具。游戏名称、图像和原始资料的权利归各自权利人所有。</p>
+  </section>
+ </div>
+</template>
+<script>
+const preview=/*DATA*/null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const paths={
+fish:'M2 12Q11 -1 18 10L22 6V18L18 14Q11 25 2 12Z M8 11h.2 M11 6L8 3Q13 2 16 7M11 18l-2 3q4 0 6-4M12 8q-4 4 0 8',
+bug:'M12 11C4 -1 -2 4 5 13C-1 19 9 25 12 14C15 25 25 19 19 13C26 4 20 -1 12 11Z M12 8l-2-5M12 8l2-5M12 9v9M5 13l3 .4M19 13l-3 .4',
+shell:'M8 20L2 12Q1 8 4 8Q4 5 8 5Q11 1 15 5Q19 4 20 8Q23 9 22 12L16 20Q12 22 8 20Z M6 10l4 7M18 10l-4 7M12 7v10',
+check:'M4 12l5 5L20 6', close:'M6 6L18 18M6 18L18 6',
+search:'M17 10a7 7 0 1 0 -14 0a7 7 0 0 0 14 0M15 15l6 6',
+filter:'M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0a2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0',
+sort:'M6 4v16l-3-3M10 5h11M10 11h8M10 17h5',down:'M5 9l7 7 7-7',
+reload:'M20 10A8 8 0 0 0 6 6L3 9M3 4v5h5M4 14A8 8 0 0 0 18 18L21 15M21 20v-5h-5',
+clear:'M4 10a8 8 0 1 1 1 7M4 4v6h6',help:'M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.1',
+pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0a3 3 0 0 1 6 0',
+cal:'M4 5h16q1 0 1 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 1-2M8 3v4M16 3v4M3 10h18M8 15h2M14 15h2',
+clock:'M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M12 6v6l4 2',
+weather:'M7 19a5 5 0 0 1-1-10a7 7 0 0 1 13 2a4 4 0 0 1-1 8Z',
+gem:'M2 9l5-6h10l5 6-10 12Z M2 9h20M8 9l4 12 4-12-4-6Z'
+};
+function icon(n){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>'}
+function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
+const names=['鱼类','昆虫','赶海'],fields=['图鉴分类','名称','稀有度','地区','出没地','季节','时间','天气'],keys=[0,2,3,4,5,6,7],rank={'金色':0,'紫色':1,'灰色':2,'白色':2},time={'白天':0,'全天':1,'夜晚':2},lsKey='StarAtlas.collection.v0.6.0',legacyLsKey='StarAtlas.demo.1';
+let rows=[[],[],[]],marks={},cat=0,state=0,filters={},revision=0,timer,busy=false;
+const dialog=$('dialog'),grid=$('#grid'),search=$('#search'),order=$('#order'),scrollPane=$('#scroll');
+$('.search').insertAdjacentHTML('afterbegin',icon('search'));
+$('.sort').insertAdjacentHTML('afterbegin',icon('sort'));$('.sort').insertAdjacentHTML('beforeend',icon('down'));
+$('#settings').innerHTML=icon('filter')+'<span>设置</span>';
+$('#clear').innerHTML=icon('clear')+'清除筛选'; $('#close').innerHTML=icon('close');$('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+$('#reload').innerHTML=icon('reload')+'<span>重新加载数据</span>';
+$('#help').innerHTML=icon('help')+'<span>使用说明</span>';
+$('nav').innerHTML=names.map((t,i)=>'<button title="'+t+'" data-tab="'+i+'">'+icon(['fish','bug','shell'][i])+'<span>'+t+'</span><small></small></button>').join('');
+$$('nav button').forEach((btn,i)=>btn.onclick=()=>{if(cat!==i){cat=i;reset();}});
+$('#states').innerHTML=['全部','已收集','未收集'].map((s,i)=>'<button data-mode="'+i+'">'+s+'<small></small></button>').join('');
+$$('#states button').forEach((b,i)=>b.onclick=()=>{state=i;render()});
+function toast(message,undo){
+ clearTimeout(timer);const t=$('#toast');t.textContent=message;t.hidden=false;
+ if(undo){const b=document.createElement('button');b.textContent='撤销';b.onclick=undo;t.append(b)}
+ timer=setTimeout(()=>t.hidden=true,undo?3200:2500)
+}
+function openPanel(content){$('#panel').innerHTML=content;if(!dialog.open)dialog.showModal()}
+const columnsKey='StarAtlas.columns';
+let columns=3;
+let savingColumns=false;
+
+function applyColumns(count){
+ columns=Number.isInteger(count)&&count>=1&&count<=6?count:3;
+ grid.style.setProperty('--columns',columns);
+ grid.classList.toggle('dense',columns>=4);
+}
+
+function openSettings(){
+ const options=Array.from({length:6},(_,index)=>{
+  const count=index+1;
+  const checked=count===columns?' checked':'';
+  return '<label><input type="radio" name="columns" value="'+count+'"'+checked+'><span>'+count+'</span></label>';
+ }).join('');
+ openPanel('<div class="layoutSettings"><h2 id="heading">显示设置</h2><fieldset><legend>每行卡片数</legend><div class="columnOptions">'+options+'</div></fieldset><p>窗口较窄时会自动减少列数。</p><p id="columnStatus" role="status"></p></div>');
+ const fieldset=$('.layoutSettings fieldset');
+ const status=$('#columnStatus');
+ fieldset.disabled=savingColumns;
+ fieldset.onchange=async event=>{
+  const count=Number(event.target.value);
+  applyColumns(count);
+  savingColumns=true;
+  fieldset.disabled=true;
+  status.textContent='';
+  try{
+   if(preview)localStorage.setItem(columnsKey,String(count));
+   else await api('layout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({columns:count})});
+  }catch{
+   status.textContent='设置保存失败，本次打开仍可使用。';
+   if(!status.isConnected)toast(status.textContent);
+  }finally{
+   savingColumns=false;
+   const current=$('.layoutSettings fieldset');
+   if(current)current.disabled=false;
+  }
+ };
+}
+$('#settings').onclick=openSettings;
+$('#about').onclick=()=>openPanel($('#about-content').innerHTML);
+$('#help').onclick=()=>openPanel('<div class="help"><h2 id="heading">Petit Planet (星布谷地) 图鉴 <small>v0.6.1-fix</small></h2><p><b>收集</b>　点击卡片右上角即可点亮，再点一次可取消。点图片可查看详情。</p><p><b>筛选</b>　筛选默认展开，可手动收起。同一筛选条件可勾选多项，满足任意一项即可。地区、季节等不同条件同时生效。点击选中的标签可以移除条件。</p><p><b>出没条件</b>　地区、季节、时间和天气分成「独立选项」「可抓」「仅限」。点标题旁的问号查看匹配规则。地区分为「常规」和「星屿」两行，可以分别收起。勾选「星屿特产（任意星屿）」可查看全部星屿条目。</p><p><b>排序</b>　同一稀有度按原图鉴顺序排列，白色和灰色并列。排序旁的「设置」可调整每行卡片数。</p><p>'+(preview?'收集进度保存在当前浏览器中。可通过「导入进度」读取小黑盒本地星球快照，预览并应用收集状态。':'在 data 文件夹更新三份 Excel，保存后点「重新加载数据」。切勿改动已有固定编号。收集进度保存在 %APPDATA%\\StarAtlas\\collection.json。')+'</p><p>非官方工具。图鉴参考 TapTap 与星布谷星笺，游戏及图片权利归原权利人。</p></div>');
+let activeKey=3, choices={};
+const pane=$('#filters');
+const collapsedRegions=new Set();
+const anyIsland='星屿特产（任意星屿）';
+const allIslands=anyIsland;
+const onlyAnyIsland='仅任意星屿';
+const namedIslands=['禾夏 H83 区','塔法 T31 区','沐雪季星屿特产'];
+const islandRegions=new Set([anyIsland,...namedIslands]);
+const islandGroups=[
+ ['独立选项',[allIslands]],
+ ['可抓',namedIslands.map(region=>region+'可抓')],
+ ['仅限',[onlyAnyIsland,...namedIslands.map(region=>'仅'+region)]]
+];
+const islandSelections=new Set(islandGroups.flatMap(([,options])=>options).filter(value=>value!==allIslands));
+const groupedFilters={
+ 3:{standalone:['全地区'], available:['禾夏','塔法'], general:'全地区'},
+ 5:{standalone:['全年'], available:['春季','夏季','秋季','冬季'], general:'全年'},
+ 6:{standalone:['全天'], available:['白天','夜晚'], general:'全天'},
+ 7:{standalone:['任意天气'], available:['雨天','雪天'], general:'任意天气'}
+};
+const habitatPriority=['近海','河流','平原湖泊','瀑布下'];
+const filterHints={
+ 3:[
+  '「全地区」只显示图鉴标注为「全地区」的条目。可在下方「星屿」查看星屿条目。',
+  '「可抓」列的「禾夏」包含禾夏和全地区，「塔法」包含塔法和全地区。星屿条目可在下方另选。',
+  '「仅禾夏」「仅塔法」各自只匹配对应的地区标注。'
+ ],
+ 5:[
+  '「全年」只显示图鉴标注为「全年」的条目。',
+  '「可抓」列的季节包含全年和覆盖该季节的跨季条目。例如选「冬季」也包含「冬季、春季」。',
+  '「仅冬季」只显示单独标注为「冬季」的条目，其他季节同理。'
+ ],
+ 6:[
+  '「全天」只显示图鉴标注为「全天」的条目。',
+  '「可抓」列的「白天」和「夜晚」都包含全天。',
+  '「仅白天」「仅夜晚」各自只匹配对应的时段标注。'
+ ],
+ 7:[
+  '「任意天气」只显示图鉴标注为「任意天气」的条目。',
+  '「可抓」列的「雨天」和「雪天」都包含任意天气。',
+  '「仅雨天」「仅雪天」各自只匹配对应的天气标注。'
+ ],
+ island:[
+  '「星屿特产（任意星屿）」是总筛选，显示全部星屿条目。要只查看原图鉴未指定星屿的条目，请勾选「仅任意星屿」。勾选具体范围后，总筛选会自动取消。',
+  '「可抓」列包含该星屿限定和任意星屿条目。例如选「禾夏 H83 区」会显示 H83 限定和任意星屿。',
+  '「仅任意星屿」只显示原图鉴仅标注「星屿特产」的条目。其他「仅限」选项只匹配对应的星屿标注。'
+ ]
+};
+function optionGroups(key){
+ const {standalone,available}=groupedFilters[key];
+ return [
+  ['独立选项',standalone],
+  ['可抓',available.map(value=>value+'可抓')],
+  ['仅限',available.map(value=>'仅'+value)]
+ ];
+}
+function regionSection(key,title,groups){
+ return '<section class="regionSection"><h3><button class="regionToggle" type="button" data-region="'+key+'" aria-controls="'+key+'RegionOptions">'+icon('down')+title+'<small></small></button></h3>'+
+  '<div id="'+key+'RegionOptions" class="regionColumns" role="group" aria-label="'+title+'">'+renderOptionGroups(groups,key==='island'?'island':3)+'</div></section>';
+}
+function regionOfOption(value){
+ return value===allIslands||islandSelections.has(value)?'island':'regular';
+}
+function buildFilters(){
+ for(const k of keys){
+  let opts=[...new Set(rows[cat].map(r=>r[k]))];
+  if(k===2)opts.sort((a,b)=>rank[a]-rank[b]);
+  if(k===4)opts=[
+   ...habitatPriority.filter(value=>opts.includes(value)),
+   ...opts.filter(value=>!habitatPriority.includes(value))
+  ];
+  if(groupedFilters[k])opts=optionGroups(k).flatMap(([,options])=>options);
+  if(k===3)opts.push(allIslands,...islandSelections);
+  choices[k]=opts;
+  filters[k]=(filters[k]||[]).filter(v=>opts.includes(v));
+ }
+ pane.innerHTML='<div class="filterTabs" role="group" aria-label="筛选条件">'+keys.map(k=>'<button data-key="'+k+'" aria-controls="options">'+fields[k]+'<small></small></button>').join('')+'</div>'+
+ '<div class="optRow"><div id="options" role="group"></div><button id="resetGroup">清空本组</button></div>';
+ $$('.filterTabs button').forEach(btn=>btn.onclick=()=>{
+  activeKey=Number(btn.dataset.key);buildOptions();showFilters()
+ });
+ $('#resetGroup').onclick=()=>{
+  filters[activeKey]=[];
+  render();
+ };
+ buildOptions()
+}
+function optionCheckbox(value){
+ return '<label><input type="checkbox" value="'+esc(value)+'"><span class="mini">'+icon('check')+'</span>'+esc(displayOption(value))+'</label>';
+}
+function displayOption(value){
+ return value.endsWith('可抓')?value.slice(0,-2):value;
+}
+function renderOptionGroups(groups,key){
+ const scope=key==='island'?'星屿范围':fields[key];
+ return groups.map(([title,options],index)=>{
+  const label=scope+' '+title+'说明';
+  const help='<button class="groupHelp" type="button" data-scope="'+key+'" data-rule="'+index+'" aria-label="'+label+'" title="'+label+'" aria-haspopup="dialog">'+icon('help')+'</button>';
+  return '<div class="filterGroup" role="group" aria-label="'+title+'"><h3>'+title+help+'</h3><div class="groupChoices">'+options.map(optionCheckbox).join('')+'</div></div>';
+ }).join('');
+}
+function buildOptions(){
+ const k=activeKey, box=$('#options');
+ box.setAttribute('aria-label',fields[k]+'（可多选）');
+ const grouped=Boolean(groupedFilters[k]);
+ box.classList.toggle('grouped',grouped);
+ box.classList.toggle('regionOptions',k===3);
+ if(k===3){
+  box.innerHTML=regionSection('regular','常规',optionGroups(k))+regionSection('island','星屿',islandGroups);
+ }else{
+  box.innerHTML=grouped?renderOptionGroups(optionGroups(k),k):choices[k].map(optionCheckbox).join('');
+ }
+ box.scrollTop=0;
+ box.onclick=event=>{
+  const fold=event.target.closest('.regionToggle');
+  if(fold){
+   const region=fold.dataset.region;
+   if(collapsedRegions.has(region))collapsedRegions.delete(region);
+   else collapsedRegions.add(region);
+   showFilters();
+   return;
+  }
+  const button=event.target.closest('.groupHelp');
+  if(!button)return;
+  const explanation=filterHints[button.dataset.scope][Number(button.dataset.rule)];
+  const title=button.getAttribute('aria-label');
+  openPanel('<div class="filterGuide"><h2 id="heading">'+esc(title)+'</h2><p>'+esc(explanation)+'</p></div>');
+ };
+ box.onchange=e=>{
+  const {value,checked}=e.target;
+  if(k===3&&checked&&value===allIslands){
+   filters[k]=filters[k].filter(option=>!islandSelections.has(option));
+  }else if(k===3&&checked&&islandSelections.has(value)){
+   filters[k]=filters[k].filter(option=>option!==allIslands);
+  }
+  filters[k]=checked?[...filters[k],value]:filters[k].filter(option=>option!==value);
+  render()
+ }
+}
+function reset(){filters={};search.value='';state=0;buildFilters();render()}
+$('#clear').onclick=reset;
+$('#filter').setAttribute('aria-controls','filters');
+$('#filter').onclick=()=>{pane.hidden=!pane.hidden;showFilters()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open&&!pane.hidden&&!e.defaultPrevented&&e.target!==search){
+  pane.hidden=true;showFilters();$('#filter').focus()
+ }
+});
+function showFilters(){
+ const n=keys.reduce((a,k)=>a+filters[k].length,0);
+ $('#filter').innerHTML=icon('filter')+(pane.hidden?'展开筛选':'收起筛选')+(n?' ('+n+')':'');
+ $('#filter').setAttribute('aria-expanded',!pane.hidden);$('#filter').classList.toggle('active',!pane.hidden||n>0);
+ $$('.filterTabs button').forEach(btn=>{
+  const k=Number(btn.dataset.key),count=filters[k].length;
+  btn.setAttribute('aria-pressed',k===activeKey);
+  btn.querySelector('small').textContent=count||''
+ });
+ $$('#options input').forEach(input=>input.checked=filters[activeKey].includes(input.value));
+ if(activeKey===3){
+  $$('.regionToggle').forEach(button=>{
+   const region=button.dataset.region;
+   const collapsed=collapsedRegions.has(region);
+   const count=filters[3].filter(value=>regionOfOption(value)===region).length;
+   $('#'+region+'RegionOptions').hidden=collapsed;
+   button.setAttribute('aria-expanded',!collapsed);
+   button.querySelector('small').textContent=count?'已选 '+count+' 项':'';
+  });
+  const islandBox=$('#options input[value="'+allIslands+'"]');
+  islandBox.indeterminate=filters[3].some(value=>islandSelections.has(value));
+ }
+ $('#resetGroup').disabled=!filters[activeKey].length;
+ const chips=$('#chips');
+ chips.innerHTML='';
+ for(const k of keys){
+  for(const v of filters[k]){
+   const foldedRegion=k===3&&collapsedRegions.has(regionOfOption(v));
+   if(!pane.hidden&&activeKey===k&&!foldedRegion)continue;
+   const btn=document.createElement('button');
+   btn.title='移除'+fields[k]+'「'+v+'」';
+   btn.setAttribute('aria-label',btn.title);
+   btn.innerHTML=esc(displayOption(v))+icon('close');
+   btn.onclick=()=>{filters[k]=filters[k].filter(x=>x!==v);render()};
+   chips.append(btn)
+  }
+ }
+}
+function accepts(key,actual,selected){
+ const group=groupedFilters[key];
+ if(!group)return actual===selected;
+ if(key===3){
+  if(selected===allIslands)return islandRegions.has(actual);
+  if(selected===onlyAnyIsland)return actual===anyIsland;
+  if(islandSelections.has(selected)&&selected.endsWith('可抓')){
+   return actual===anyIsland||actual===selected.slice(0,-2);
+  }
+ }
+ if(selected.startsWith('仅'))return actual===selected.slice(1);
+ if(!selected.endsWith('可抓'))return actual===selected;
+ const value=selected.slice(0,-2);
+ if(actual===group.general)return true;
+ return key===5?actual.split(/[、，,\/／]/).some(season=>season.trim()===value):actual===value;
+}
+function match(r,checkState=true){
+ if(checkState&&state&&!!marks[r[8]]!==(state===1))return false;
+ if(!r[1].includes(search.value.trim()))return false;
+ return keys.every(k=>!filters[k].length||filters[k].some(v=>accepts(k,r[k],v)))
+}
+
+search.oninput=()=>render();order.onchange=()=>render();
+function badge(r){return '<span class="rarity '+['gold','purple','gray'][rank[r[2]]]+'">'+icon('gem')+esc(r[2])+'</span>'}
+function art(r){return '<span class="art"><img draggable="false" alt="'+esc(r[1])+'" src="'+(preview?preview.images[r[8]]:'images/'+r[8]+'.png?v='+revision)+'"></span>'}
+function card(r){
+ const done=!!marks[r[8]],txt=done?'已收集':'未收集';
+ return '<article class="card'+(done?' done':'')+'" data-id="'+r[8]+'"><button class="detail" aria-label="查看'+esc(r[1])+'详情">'+badge(r)+art(r)+'<span class="name">'+esc(r[1])+'</span><span class="place">'+icon('pin')+esc(r[3])+'<i></i>'+esc(r[4])+'</span><span class="info">'+[5,6,7].map((k,i)=>'<span>'+icon(['cal','clock','weather'][i])+esc(r[k])+'</span>').join('')+'</span></button><button class="mark" aria-pressed="'+done+'" aria-label="'+esc(r[1])+'，'+txt+'"><span class="box">'+icon('check')+'</span><span class="stat">'+txt+'</span></button></article>'
+}
+function stats(){
+ let total=0,num=0;
+ rows.forEach((list,i)=>{
+ const has=list.filter(r=>marks[r[8]]).length;num+=has;total+=list.length;
+ const b=$$('nav button')[i];b.classList.toggle('current',i===cat);b.setAttribute('aria-pressed',i===cat);b.querySelector('small').textContent=has+' / '+list.length;
+ if(i===cat){const filtered=list.filter(r=>match(r,false));const collected=filtered.filter(r=>marks[r[8]]).length;$$('#states button').forEach((el,j)=>{el.classList.toggle('active',state===j);el.setAttribute('aria-pressed',state===j);el.querySelector('small').textContent=[filtered.length,collected,filtered.length-collected][j]})}
+ });
+ const pct=total?Math.round(num/total*1000)/10:0;
+ $('#percent').textContent=pct+'%';$('#fill').style.width=pct+'%';$('#overall').innerHTML='已收集 <b>'+num+'</b> / '+total+' 种'
+}
+function render(resetPos=true){
+ stats();showFilters();$('h1').textContent=names[cat]+'图鉴';
+ const list=rows[cat].filter(r=>match(r));
+ list.sort((a,b)=>(order.value==='rank'?rank[a[2]]-rank[b[2]]:order.value==='time'?time[a[6]]-time[b[6]]:0)||a[9]-b[9]);
+ $('#count').textContent='共 '+list.length+' 种';
+ grid.innerHTML=list.map(card).join('');
+ $('#empty').hidden=!!list.length;
+ if(!list.length){$('#empty').innerHTML=icon('search')+'<p>没有符合条件的条目</p><button>清除筛选</button>';$('#empty button').onclick=reset}
+ if(resetPos)scrollPane.scrollTop=0
+}
+grid.onclick=e=>{
+ const item=e.target.closest('article');if(!item)return;
+ const r=rows[cat].find(x=>x[8]===item.dataset.id);
+ if(e.target.closest('.mark'))toggle(r,!marks[r[8]]);
+ else{
+  openPanel(art(r)+'<h2 id="heading">'+esc(r[1])+badge(r)+'</h2><p>图鉴顺序 '+String(r[9]).padStart(3,'0')+'</p><dl>'+[0,3,4,5,6,7].map(k=>'<dt>'+fields[k]+'</dt><dd>'+esc(r[k])+'</dd>').join('')+'</dl><button class="primary">'+(marks[r[8]]?'取消收集':'标为已收集')+'</button>');
+  $('.primary').onclick=()=>{dialog.close();toggle(r,!marks[r[8]])}
+ }
+};
+async function api(url,options){let response=await fetch(url,options);if(!response.ok)throw Error(await response.text());return response.json()}
+async function toggle(r,done,undo=false){
+ if(busy)return;busy=true;
+ let id=r[8];
+ try{
+  if(preview){let next={...marks};if(done)next[id]=true;else delete next[id];try{localStorage.setItem(lsKey,JSON.stringify(next))}catch{marks=next;render(false);toast("浏览器限制了本地存储，进度仅本次有效");return}marks=next}
+  else marks=await api('mark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,done})});
+  let el=grid.querySelector('[data-id="'+id+'"]');
+  if(state||!el)render(false);else{
+   el.classList.toggle('done',done);const b=el.querySelector('.mark'),t=done?'已收集':'未收集';
+   b.setAttribute('aria-pressed',done);b.setAttribute('aria-label',r[1]+'，'+t);b.querySelector('.stat').textContent=t;stats()
+  }
+  toast(undo?'已撤销':(done?'已收集「':'已取消收集「')+r[1]+'」',undo?null:()=>toggle(r,!done,true))
+ }catch(err){openPanel('<div class="help"><h2 id="heading">进度未保存</h2><p>'+esc(err.message)+'</p><p>请检查文件写入权限或重新启动图鉴。</p></div>')}finally{busy=false}
+}
+function readAtlasMarks(storage){
+ const current=storage.getItem(lsKey);
+ if(current!==null) return JSON.parse(current);
+ const old=storage.getItem(legacyLsKey);
+ const inherited=old===null?{}:JSON.parse(old);
+ if(!inherited||Array.isArray(inherited)||typeof inherited!=="object") throw new Error("旧版收集进度格式不正确");
+ storage.setItem(lsKey,JSON.stringify(inherited));
+ return inherited;
+}
+async function reload(initial){
+ try{
+  let data;
+  if(preview){data={rows:preview.rows,marks};try{data.marks=readAtlasMarks(localStorage);data.layout={columns:Number(localStorage.getItem(columnsKey))}}catch{toast('浏览器限制了本地存储，预览进度仅在本次打开时有效')}}
+  else data=await api('load');
+  if(initial)applyColumns(data.layout?.columns);
+  rows=data.rows;marks=data.marks;revision++;buildFilters();render();if(!initial)toast('已重新加载数据')
+ }catch(e){openPanel('<div class="help"><h2 id="heading">无法加载数据</h2><p>'+esc(e.message)+'</p><p>请检查数据文件，重新加载或重启图鉴。</p></div>')}
+}
+$('#reload').onclick=()=>reload(false);
+if(preview)$('#reload').hidden=true;
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='f'&&!dialog.open){e.preventDefault();search.focus();search.select()}});
+if(!preview){window.connection=new EventSource('alive');window.connection.onerror=()=>toast('本地连接已断开，请重新打开图鉴')}
+const snapshotButton = $('#snapshot-import');
+const snapshotFile = $('#snapshot-file');
+snapshotButton.innerHTML = icon('reload') + '<span>导入进度</span>';
+snapshotButton.onclick = () => snapshotFile.click();
+const clearCollection = $('#clear-collection');
+clearCollection.hidden = !preview;
+clearCollection.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20-4-4a2 2 0 0 1 0-3l9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-8 8H7zm1-11 8 8M12 20h9"/></svg><span>清除进度</span>';
+clearCollection.onclick = () => {
+ const count=rows.flat().filter(row=>marks[String(row[8])]===true).length;
+ if(!count){toast('没有收集进度需要清除');return;}
+ openPanel('<section class="help"><h2 id="heading">清除收集进度？</h2><p>将清除本版鱼类、昆虫、赶海的 '+count+' 项已收集标记。不影响旧版、图鉴资料或筛选设置。</p><div class="atlas-dialog-footer atlas-clear-footer"><button id="keep-collection" type="button">取消</button><button id="confirm-clear-collection" type="button">确认清除</button></div><p id="clear-collection-result" role="status"></p></section>');
+ $('#keep-collection').onclick=()=>dialog.close();
+ $('#keep-collection').focus();
+ $('#confirm-clear-collection').onclick=()=>{
+  try{localStorage.setItem(lsKey,'{}');}catch{$('#clear-collection-result').textContent='浏览器未允许保存，进度没有清除。';return;}
+  marks={};dialog.close();render(false);toast('已清除本版收集进度');
+ };
+};
+
+ 
+const progressSchema='petitplanetatlas.creature-progress';
+const supportedId=id=>typeof id==='string'&&/^\d{4,10}$/.test(id);
+function loadProgress(documentData, atlasRows) {
+ const ids=new Map();
+ atlasRows.forEach((group,category)=>group.forEach(row=>ids.set(String(row[8]),category)));
+ const states=new Map(),unmatched=new Set();
+ let capturedAt=null,kind='number-list';
+ const record=(id,status)=>{
+  if(!supportedId(id))throw new Error('文件里有无效的生物编号。');
+  if(!ids.has(id)){unmatched.add(id);return;}
+  if(states.has(id)&&states.get(id)!==status)throw new Error('同一编号有冲突的状态，未更改进度。');
+  states.set(id,status);
+ };
+ if(Array.isArray(documentData)){
+  for(const id of documentData)record(id,true);
+ }else if(documentData?.schema===progressSchema){
+  kind='atlas';
+  if(documentData.version!==1)throw new Error('不支持此图鉴文件版本。');
+  capturedAt=documentData.capturedAt;
+  for(const [field,status] of [['collected',true],['uncollected',false],['unknown',null]]){
+   if(!Array.isArray(documentData[field]))throw new Error('图鉴数据缺少状态列表。');
+   for(const id of documentData[field])record(id,status);
+  }
+  if(!Array.isArray(documentData.unmatched)||documentData.unmatched.some(id=>!supportedId(id)))throw new Error('无效的未匹配列表。');
+  for(const id of documentData.unmatched){if(!ids.has(id))unmatched.add(id);}
+ }else{
+  kind='snapshot';
+  const supplied=documentData?.values?.['planet:last-snapshot:v2'];
+  const snapshot=typeof supplied==='string'?JSON.parse(supplied):supplied;
+  if(snapshot?.v!==2||!Array.isArray(snapshot.codex))throw new Error('请选择小黑盒星球快照或图鉴数据文件。');
+  capturedAt=snapshot.capturedAt;
+  const seen=new Set();
+  for(const row of snapshot.codex){
+   if(!Array.isArray(row))continue;
+   const [rawId,family,category,code,count]=row;
+   const id=String(rawId);
+   if(family!==1||![101,102,103].includes(category)||!supportedId(id))continue;
+   if(!ids.has(id)){unmatched.add(id);continue;}
+   let valid=category===101+ids.get(id)&&Number.isSafeInteger(count)&&count>=0&&((code===0&&count===0)||([3,11].includes(code)&&count>0));
+   if(seen.has(id))valid=false;
+   states.set(id,valid?count>0:null);
+   seen.add(id);
+  }
+ }
+ if(![...states.values()].some(value=>value!==null))throw new Error('没有可应用的收集状态，未更改进度。');
+ const time=new Date(capturedAt??NaN);
+ const report=atlasRows.map((group,category)=>{
+  const values=group.map(row=>states.get(String(row[8])));
+  return {name:names[category],collected:values.filter(x=>x===true).length,uncollected:values.filter(x=>x===false).length,unknown:values.filter(x=>x==null).length};
+ });
+ return {states,report,unmatched,knownIds:ids.keys(),capturedAt:Number.isFinite(time.getTime())?time:null,kind};
+}
+function makeImportUpdate(currentMarks,states,replace){
+ const updated={...currentMarks};let added=0,removed=0;
+ for(const [id,status] of states){
+  if(status===true&&!updated[id]){updated[id]=true;added++;}
+  else if(replace&&status===false&&updated[id]){delete updated[id];removed++;}
+ }
+ return {updated,added,removed};
+}
+function makeExport(data){
+ const result={schema:progressSchema,version:1,capturedAt:data.capturedAt?.toISOString()??null,collected:[],uncollected:[],unknown:[],unmatched:[...data.unmatched].sort()};
+ for(const [id,category] of rows.flatMap((group,i)=>group.map(row=>[String(row[8]),i]))){
+  const status=data.states.get(id);
+  result[status===true?'collected':status===false?'uncollected':'unknown'].push(id);
+ }
+ for(const field of ['collected','uncollected','unknown'])result[field].sort();
+ return result;
+}
+function showSnapshotPreview(data){
+ const {states,report,capturedAt,kind,unmatched}=data;
+ const allowReplace=kind!=='number-list'&&report.some(group=>group.uncollected>0);
+ const time=capturedAt?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium'}).format(capturedAt)+'（北京时间）':'未提供';
+ openPanel('<section class="snapshot-preview help"><h2 id="heading">导入收集进度</h2>'+
+  '<p>快照时间 '+esc(time)+'</p><table class="snapshot-counts"><thead><tr><th scope="col">图鉴</th><th scope="col">已收集</th>'+
+  (kind==='number-list'?'':'<th scope="col">未收集</th>')+'<th scope="col">未知</th></tr></thead><tbody>'+
+  report.map(group=>'<tr><th scope="row">'+esc(group.name)+'</th><td>'+group.collected+'</td>'+
+   (kind==='number-list'?'':'<td>'+group.uncollected+'</td>')+'<td>'+group.unknown+'</td></tr>').join('')+
+  '</tbody></table><p>没对上：'+unmatched.size+' 项。未知表示文件没有提供可用的收集状态。</p>'+
+  (unmatched.size?'<details><summary>查看没对上的编号</summary><p>'+esc([...unmatched].sort().join('、'))+'</p></details>':'')+
+  '<fieldset class="snapshot-options atlas-options"><legend>应用方式</legend>'+
+  (allowReplace?'<label><input type="radio" name="snapshot-mode" value="merge" checked>只补充已收集，保留手动标记</label><label><input type="radio" name="snapshot-mode" value="replace">按文件覆盖有明确状态的条目</label>':'<p>只补充已收集，保留手动标记。</p>')+
+  '</fieldset><p id="snapshot-changes" role="status"></p>'+
+  '<div class="atlas-apply-row"><button class="primary" id="snapshot-apply" type="button">应用更新</button></div>'+
+  '<div class="atlas-dialog-footer"><button id="snapshot-cancel" type="button">取消</button></div></section>');
+ const opts=[...document.querySelectorAll('input[name="snapshot-mode"]')],feedback=$('#snapshot-changes'),apply=$('#snapshot-apply');
+ const calculate=()=>makeImportUpdate(marks,states,allowReplace&&!!opts[1]?.checked);
+ const update=()=>{const {added,removed}=calculate();feedback.textContent='新增 '+added+' 项，取消 '+removed+' 项。未知条目保持原状态。';apply.disabled=added+removed===0;};
+ for(const option of opts)option.onchange=update;
+ $('#snapshot-cancel').onclick=()=>dialog.close();
+ apply.onclick=()=>{
+  const {updated,added,removed}=calculate();
+  if(!added&&!removed)return;
+  try{localStorage.setItem(lsKey,JSON.stringify(updated));}catch{feedback.textContent='浏览器不允许保存，进度未更改。';return;}
+  marks=updated;dialog.close();render(false);toast('已更新 '+(added+removed)+' 项收集状态');
+ };
+ update();
+}
+snapshotFile.onchange=async()=>{
+ const file=snapshotFile.files[0];snapshotFile.value='';if(!file)return;
+ snapshotButton.disabled=true;
+ try{
+  if(file.size>16*1024*1024)throw new Error('文件过大。');
+  let data;try{data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));}catch{throw new Error('无法读取文件中的图鉴数据。');}
+  showSnapshotPreview(loadProgress(data,rows));
+ }catch(error){openPanel('<div class="help"><h2 id="heading">未能导入进度</h2><p>'+esc(error.message)+'</p></div>');}
+ finally{snapshotButton.disabled=false;}
+};
+
+function currentExport(groups,currentMarks){
+ const states=new Map();
+ const counts=groups.map((group,i)=>{
+  let value=0;
+  for(const row of group){const id=String(row[8]);const yes=currentMarks[id]===true;states.set(id,yes);if(yes)value++;}
+  return {name:names[i],value,max:group.length};
+ });
+ const total=counts.reduce((sum,g)=>({name:'总收集进度',value:sum.value+g.value,max:sum.max+g.max}),{name:'总收集进度',value:0,max:0});
+ return {data:{states,capturedAt:null,unmatched:new Set()},counts:[total,...counts]};
+}
+function atlasProgressRows(counts){
+ return counts.map(g=>'<section class="atlas-export-meter"><div class="atlas-export-meter-head"><span>'+esc(g.name)+'</span><strong>'+
+  (g.max?100*g.value/g.max:0).toFixed(1)+'%</strong></div><progress value="'+g.value+'" max="'+Math.max(g.max,1)+'" aria-label="'+esc(g.name)+'"></progress>'+
+  '<div class="atlas-export-ratio">已收集 <b>'+g.value+' / '+g.max+'</b> 种</div></section>').join('');
+}
+function downloadAtlasProgress(data,format){
+ const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const part=key=>date.find(x=>x.type===key).value;
+ const filename='PetitPlanetAtlas-creature-owned-'+part('year')+part('month')+part('day')+'-'+part('hour')+part('minute')+part('second')+'.'+format;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:format==='txt'?'text/plain;charset=utf-8':'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ return filename;
+}
+const exportCurrent=$('#atlas-export-current');
+exportCurrent.hidden=!preview;
+exportCurrent.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>导出图鉴数据</span>';
+exportCurrent.onclick=()=>{
+ if(!rows?.length||!rows.flat().length){toast('图鉴正在加载，请稍后重试');return;}
+ const {data,counts}=currentExport(rows,marks);
+ openPanel('<section class="help atlas-export-setup"><h2 id="heading">导出图鉴数据</h2><div id="atlas-export-feedback" role="status">将导出当前图鉴里的 '+counts[0].max+' 项记录。</div><p id="atlas-export-time">导出时间：尚未导出</p>'+
+  '<div class="atlas-export-summary">'+atlasProgressRows(counts)+'</div><div class="atlas-dialog-footer">'+
+  '<label>格式 <select id="atlas-current-format" aria-label="导出格式"><option value="json">JSON</option><option value="txt">TXT</option></select></label>'+
+  '<button id="atlas-current-close" type="button">取消</button><button id="atlas-current-save" type="button">导出</button></div></section>');
+ $('#atlas-current-close').onclick=()=>dialog.close();
+ $('#atlas-current-save').onclick=()=>{
+  const format=$('#atlas-current-format').value==='txt'?'txt':'json';
+  const filename=downloadAtlasProgress(makeExport(data),format);
+  const stamp=filename.match(/(\d{8})-(\d{6})\.(?:json|txt)$/);
+  $('#atlas-export-time').textContent='导出时间：'+stamp[1]+' '+stamp[2]+'（北京时间）';
+  $('#heading').textContent='已生成图鉴数据';
+  $('#atlas-export-feedback').textContent='已生成 '+counts[0].max+' 项图鉴记录（已收集 '+counts[0].value+' 项）。'+filename;
+  $('#atlas-current-close').textContent='关闭';
+ };
+};
+
+reload(true);
+</script></body></html>

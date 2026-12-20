@@ -1,0 +1,30 @@
+name: Publish v0.6.1-fix offline HTML
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v0.6.1-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: offline-atlas-v061-fix
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact HTML bytes
+        run: python3 offline/v0.6.1-fix/build.py
+      - name: Publish single HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          f=PetitPlanetAtlas-v0.6.1-fix.html
+          if gh release view v0.6.1-fix --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download v0.6.1-fix --repo "$GITHUB_REPOSITORY" -p "$f" -D /tmp/atlas-existing
+            cmp "/tmp/atlas-existing/$f" "$f"
+          else
+            gh release create v0.6.1-fix "$f" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'PetitPlanetAtlas v0.6.1-fix · 离线 HTML' --notes '主界面直接导出当前图鉴，支持 JSON/TXT。总进度及三类进度分开显示，导出时间和文件名一致。' --latest
+          fi

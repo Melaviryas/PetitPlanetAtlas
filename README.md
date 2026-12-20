@@ -12,11 +12,11 @@
 
 **AI 使用说明**。开发过程中使用 ChatGPT（Codex）协助整理和核对图鉴数据、编写界面与程序代码，并进行功能测试。生物图片来自下方标注的资料。
 
-## v0.6.1 · 离线 HTML
+## v0.6.1-fix · 离线 HTML
 
-保留 317 张鱼类、昆虫、赶海图鉴。支持按内容导入本地快照或图鉴数据，导出带状态的 JSON / TXT，并改进导入与清除进度弹窗。
+保留 317 张鱼类、昆虫、赶海图鉴。在主界面点「导出图鉴数据」可直接导出本地进度，无须先导入文件；支持 JSON 和 TXT，显示总进度及各类进度。
 
-[下载 v0.6.1 单文件 HTML](https://github.com/Melaviryas/PetitPlanetAtlas/releases/download/v0.6.1/PetitPlanetAtlas-v0.6.1.html)
+[下载 v0.6.1-fix 单文件 HTML](https://github.com/Melaviryas/PetitPlanetAtlas/releases/download/v0.6.1-fix/PetitPlanetAtlas-v0.6.1-fix.html)
 
 ## 版本更新日志
 
@@ -62,14 +62,14 @@
 4. 地区筛选的「常规」和「星屿」可以分别折叠。点击小标题旁的问号可查看匹配规则。
 5. Windows 版如需更新图鉴，可编辑 `data` 内对应的 Excel，保留已有条目的固定编号，保存后点击「重新加载数据」。
 
-### v0.6.1 收集进度
+### v0.6.1-fix 收集进度
 
 - 「导入进度」按内容识别小黑盒快照、旧编号 JSON 及带状态的图鉴数据（JSON / TXT）。改名不影响导入。
 - 原始快照和带有明确状态的图鉴文件可预览合并或按已知状态覆盖；旧编号列表只能补充已收集，不撤销已有标记。
-- 「导出图鉴数据」保存已收集、未收集、未知和没对上的编号。文件名为 `PetitPlanetAtlas-creature-owned-YYYYMMDD-HHMMSS`，时间采用北京时间。不会导出角色资料。
+- 主界面的「导出图鉴数据」导出当前图鉴的已收集和未收集标记。总进度置顶，各类均显示百分比和已收集数／总数。按下导出时记录北京时间，界面时间与文件名 `PetitPlanetAtlas-creature-owned-YYYYMMDD-HHMMSS` 一致。不会导出角色资料。
 - 本版与 v0.6.0 在同一浏览器配置下沿用同一进度。清除操作需确认，只影响该版本线的本地收集标记，不影响图鉴、筛选及旧版独立记录。
 
-本地构建：在仓库根目录运行 `python offline/v0.6.1/build.py`，使用 v0.4.6 已发布的公共目录和图片，不读取用户进度。旧 Windows 程序版继续独立保存到 `%APPDATA%\StarAtlas\collection.json`。
+本地构建：在仓库根目录运行 `python offline/v0.6.1-fix/build.py`，使用 v0.4.6 已发布的公共目录和图片，不读取用户进度。旧 Windows 程序版继续独立保存到 `%APPDATA%\StarAtlas\collection.json`。
 
 ## 开源许可
 
