@@ -16,7 +16,7 @@
 
 保留 317 张鱼类、昆虫、赶海图鉴。在主界面点「导出图鉴数据」可直接导出本地进度，无须先导入文件；支持 JSON 和 TXT，显示总进度及各类进度。
 
-[下载 v0.6.1-fix 单文件 HTML](https://github.com/Melaviryas/PetitPlanetAtlas/releases/download/v0.6.1-fix/PetitPlanetAtlas-v0.6.1-fix.html)
+[查看 v0.6.1-fix 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.6.1-fix) · [查看 v0.6.1 发布页](https://github.com/Melaviryas/PetitPlanetAtlas/releases/tag/v0.6.1)
 
 ## 版本更新日志
 
